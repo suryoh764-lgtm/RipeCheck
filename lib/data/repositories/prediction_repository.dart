@@ -23,7 +23,6 @@ class PredictionRepository {
     }
   }
 
-  /// Mengambil semua riwayat pemindaian dari Cloud Firestore untuk user yang sedang aktif
   Future<List<FruitPredictionModel>> getHistory() async {
     try {
       await _ensureInitialized();
@@ -41,7 +40,6 @@ class PredictionRepository {
           .map((doc) => FruitPredictionModel.fromMap(doc.data()))
           .toList();
 
-      // Urutkan dari yang terbaru (descending) di sisi klien agar tidak memerlukan composite index Firestore
       items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return items;
     } catch (e, stackTrace) {
@@ -50,7 +48,6 @@ class PredictionRepository {
     }
   }
 
-  /// Mengompres gambar menjadi thumbnail Base64 kecil (< 100 KB) agar aman disimpan di Firestore
   Future<String?> _compressImageToBase64(String imagePath) async {
     try {
       if (imagePath.isEmpty) return null;
@@ -70,7 +67,6 @@ class PredictionRepository {
     }
   }
 
-  /// Menyimpan hasil pemindaian baru ke Cloud Firestore (dengan foto terkompresi Base64)
   Future<void> savePrediction(FruitPredictionModel prediction) async {
     try {
       await _ensureInitialized();
@@ -105,7 +101,6 @@ class PredictionRepository {
     }
   }
 
-  /// Menghapus satu data pemindaian berdasarkan id di Cloud Firestore
   Future<void> deletePrediction(String id) async {
     try {
       await _firestore.collection(_collectionName).doc(id).delete();
@@ -116,7 +111,6 @@ class PredictionRepository {
     }
   }
 
-  /// Menghapus seluruh riwayat pemindaian milik user yang sedang aktif di Cloud Firestore
   Future<void> clearHistory() async {
     try {
       final currentUser = await _authRepository.loadCurrentUser();

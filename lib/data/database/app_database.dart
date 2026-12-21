@@ -44,7 +44,7 @@ class AppDatabase {
           await _ensureTablesAndColumns(db);
         },
         onOpen: (db) async {
-          // Pastikan tabel dan kolom selalu siap saat database dibuka
+
           await _ensureTablesAndColumns(db);
         },
       );
@@ -84,7 +84,6 @@ class AppDatabase {
   static Future<void> _ensureTablesAndColumns(Database db) async {
     await _createTables(db);
 
-    // Periksa apakah kolom userId sudah ada di tabel predictions
     try {
       final columns = await db.rawQuery('PRAGMA table_info($tablePredictions)');
       final hasUserId = columns.any((c) => c['name'] == 'userId');

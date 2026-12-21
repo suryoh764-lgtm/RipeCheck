@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-/// Reusable Widget: AppTextField (C2 & C4 requirement)
-/// Standardized text field with legible typography, touch-friendly padding, and error state.
 class AppTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String? label;

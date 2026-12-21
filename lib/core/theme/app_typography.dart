@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
-/// Design Tokens: C2 - Typography
-/// Single primary font family: Plus Jakarta Sans.
-/// Clear typographic scale with legible sizing and strong contrast.
 class AppTypography {
   static TextTheme get textTheme {
     final base = GoogleFonts.plusJakartaSansTextTheme();

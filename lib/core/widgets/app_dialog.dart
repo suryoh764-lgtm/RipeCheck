@@ -4,8 +4,6 @@ import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 import 'custom_button.dart';
 
-/// Reusable Widget: AppDialog (C4 requirement)
-/// Dialog izin menjelaskan alasan permintaan secara spesifik. Kontrol sentuh >= 48px dan tidak berdekatan.
 class AppDialog extends StatelessWidget {
   final IconData? icon;
   final String title;

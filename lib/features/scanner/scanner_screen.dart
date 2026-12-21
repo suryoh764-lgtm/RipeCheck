@@ -144,7 +144,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
 
-              // Viewfinder frame / Image Preview
               Expanded(
                 child: Center(
                   child: Container(
@@ -193,7 +192,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
               const SizedBox(height: AppSpacing.lg),
 
-              // Tombol Kontrol
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

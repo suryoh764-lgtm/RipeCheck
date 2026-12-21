@@ -4,8 +4,6 @@ import 'app_radius.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Design Tokens: C2, C3, C4
-/// Single source of truth for application theme.
 class AppTheme {
   static ThemeData get lightTheme {
     final textTheme = AppTypography.textTheme;
@@ -113,8 +111,7 @@ class AppTheme {
     );
   }
 
-  // Dark theme fallback with same token rigor
   static ThemeData get darkTheme {
-    return lightTheme; // Keep cohesive light theme as the primary design token palette
+    return lightTheme;
   }
 }

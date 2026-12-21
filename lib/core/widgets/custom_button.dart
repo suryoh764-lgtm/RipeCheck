@@ -9,10 +9,6 @@ enum ButtonVariant {
   destructive,
 }
 
-/// Standardized App Button adhering to C2, C3, and C4:
-/// - Minimum interactive height >= 48px (Touch Target Rule)
-/// - Clean flat styling without gratuitous shadow/gradients
-/// - Three explicit purposeful variants: Primary, Secondary, Destructive
 class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

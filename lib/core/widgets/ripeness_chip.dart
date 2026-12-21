@@ -11,9 +11,6 @@ enum RipenessLevel {
   unknown,
 }
 
-/// Reusable Widget: RipenessChip (C2 requirement)
-/// Status kematangan memakai chip berisi ikon dan teks.
-/// Tidak membedakan status HANYA dengan warna. Gaya chip seragam dengan ikon berbeda per kelas.
 class RipenessChip extends StatelessWidget {
   final String label;
   final RipenessLevel level;

@@ -55,7 +55,7 @@ class FruitGuideScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
         itemBuilder: (context, index) {
           final fruit = _guides[index];
-          // C3 Anti-Slop: Gunakan baris daftar yang rapi dan terstruktur
+
           return Material(
             color: AppColors.surface,
             shape: const RoundedRectangleBorder(

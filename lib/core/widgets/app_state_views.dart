@@ -3,8 +3,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'custom_button.dart';
 
-/// Reusable Widget: AppEmptyState (C4 requirement: Sediakan state loading, empty, success, dan error)
-/// No redundant or misleading illustrations, clean typography and clear next action.
 class AppEmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -68,7 +66,6 @@ class AppEmptyState extends StatelessWidget {
   }
 }
 
-/// Reusable Widget: AppErrorState (C4 requirement)
 class AppErrorState extends StatelessWidget {
   final String title;
   final String message;
@@ -128,7 +125,6 @@ class AppErrorState extends StatelessWidget {
   }
 }
 
-/// Reusable Widget: AppLoadingState
 class AppLoadingState extends StatelessWidget {
   final String? message;
 

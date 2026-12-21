@@ -1,8 +1,12 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/app_logger.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/custom_button.dart';
+import '../../data/repositories/auth_repository.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
@@ -25,7 +29,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     super.dispose();
   }
 
-  void _submitFeedback() async {
+  Future<void> _submitFeedback() async {
     if (_fruitController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Silakan masukkan nama buah')),
@@ -34,17 +38,43 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
 
     setState(() => _isSubmitting = true);
-    await Future.delayed(const Duration(milliseconds: 600));
+    try {
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp();
+      }
 
-    if (mounted) {
-      setState(() => _isSubmitting = false);
+      final currentUser = await AuthRepository().loadCurrentUser();
+      final docId = DateTime.now().millisecondsSinceEpoch.toString();
+
+      await FirebaseFirestore.instance.collection('feedbacks').doc(docId).set({
+        'id': docId,
+        'userId': currentUser?.id ?? '',
+        'userEmail': currentUser?.email ?? '',
+        'fruitName': _fruitController.text.trim(),
+        'correction': _correctionController.text.trim(),
+        'notes': _notesController.text.trim(),
+        'createdAt': DateTime.now().toIso8601String(),
+      });
+
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Terima kasih! Umpan balik Anda membantu meningkatkan akurasi model.'),
+          content: Text('Terima kasih! Umpan balik Anda tersimpan dan membantu meningkatkan akurasi.'),
           backgroundColor: AppColors.primary,
         ),
       );
       Navigator.pop(context);
+    } catch (e, stackTrace) {
+      AppLogger.error('Gagal menyimpan umpan balik ke Firestore', e, stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal mengirim umpan balik: $e'),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
     }
   }
 

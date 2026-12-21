@@ -87,8 +87,19 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   void _deleteItem(String id) async {
-    await _repository.deletePrediction(id);
-    _checkAuthAndLoadHistory();
+    final confirmed = await AppDialog.showConfirmationDialog(
+      context: context,
+      title: 'Hapus Riwayat?',
+      message: 'Apakah Anda yakin ingin menghapus riwayat pemindaian ini?',
+      confirmText: 'Ya',
+      cancelText: 'Tidak',
+      isDestructive: true,
+    );
+
+    if (confirmed == true) {
+      await _repository.deletePrediction(id);
+      _checkAuthAndLoadHistory();
+    }
   }
 
   @override
@@ -116,7 +127,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  /// Tampilan ketika pengguna belum membuat/masuk akun
   Widget _buildGuestAuthPrompt(ThemeData theme) {
     return Center(
       child: SingleChildScrollView(
@@ -172,7 +182,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  /// Tampilan daftar riwayat khusus user yang sedang login
   Widget _buildHistoryList(ThemeData theme) {
     if (_historyItems.isEmpty) {
       return AppEmptyState(
@@ -288,6 +297,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     tooltip: 'Hapus item',
                     onPressed: () => _deleteItem(item.id),
                   ),
+                  onTap: () {
+                    Navigator.pushNamed(context, '/prediction', arguments: {
+                      'fruitName': item.fruitName,
+                      'ripenessStatus': item.ripenessStatus,
+                      'confidence': item.confidence,
+                      'imagePath': item.imagePath,
+                    });
+                  },
                 ),
               );
             },

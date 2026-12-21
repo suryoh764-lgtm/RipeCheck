@@ -69,7 +69,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
-          // Bagian Akun Pengguna
+
           Text(
             'Akun Pengguna',
             style: theme.textTheme.labelMedium?.copyWith(

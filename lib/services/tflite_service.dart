@@ -1,6 +1,5 @@
 import 'roboflow_service.dart';
 
-/// Service inferensi utama yang murni menggunakan Roboflow Serverless API.
 class TFLiteService {
   static final TFLiteService _instance = TFLiteService._internal();
   factory TFLiteService() => _instance;
@@ -13,7 +12,6 @@ class TFLiteService {
     _isLoaded = true;
   }
 
-  /// Menjalankan klasifikasi murni menggunakan Roboflow API.
   Future<Map<String, dynamic>> predictImage(
     String imagePath, {
     String fruitType = 'Auto',

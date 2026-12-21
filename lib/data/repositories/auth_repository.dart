@@ -20,7 +20,6 @@ class AuthRepository {
   FirebaseAuth get _auth => FirebaseAuth.instance;
   FirebaseFirestore get _firestore => FirebaseFirestore.instance;
 
-  /// Memuat session user yang tersimpan di FirebaseAuth / SharedPreferences
   Future<UserModel?> loadCurrentUser() async {
     if (_currentUser != null) return _currentUser;
     try {
@@ -55,7 +54,6 @@ class AuthRepository {
     }
   }
 
-  /// Pendaftaran akun baru ke Firebase Authentication & Firestore
   Future<UserModel> register({
     required String name,
     required String email,
@@ -79,7 +77,6 @@ class AuthRepository {
         createdAt: DateTime.now(),
       );
 
-      // Simpan profil ringkas ke Firestore collection 'users'
       await _firestore.collection('users').doc(fbUser.uid).set({
         'id': newUser.id,
         'name': newUser.name,
@@ -102,7 +99,6 @@ class AuthRepository {
     }
   }
 
-  /// Masuk dengan email dan kata sandi menggunakan Firebase Authentication
   Future<UserModel> login({
     required String email,
     required String password,
@@ -151,7 +147,6 @@ class AuthRepository {
     }
   }
 
-  /// Keluar dari akun (logout)
   Future<void> logout() async {
     _currentUser = null;
     try {

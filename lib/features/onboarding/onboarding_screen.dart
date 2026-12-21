@@ -4,11 +4,6 @@ import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// D2. Onboarding Screen
-/// Mengimplementasikan 3 layar onboarding dari Stitch (RipeCheck Fruit Ripeness Scanner):
-/// - Layar 1: "Kenali Buahmu" (Pengenalan deteksi kematangan dengan scan reticles & badge)
-/// - Layar 2: "Cara Memindai" (Panduan 3 langkah pencahayaan, posisi bingkai, dan shutter)
-/// - Layar 3: "Izin Akses" (Permintaan izin akses Kamera & Galeri dengan aksi interaktif)
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -20,11 +15,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  // Status izin interaktif untuk layar 3
   bool _cameraGranted = false;
   bool _galleryGranted = false;
 
-  // Stitch Design Tokens
   static const Color _stitchCanvas = Color(0xFFFAFAF5);
   static const Color _stitchPrimary = Color(0xFF2E7D32);
   static const Color _stitchPrimaryDark = Color(0xFF256629);
@@ -71,7 +64,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top Navigation Bar
+
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
@@ -80,7 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Brand Logo Minimal (Green rounded box with checkmark + RipeCheck)
+
                   Row(
                     children: [
                       if (Navigator.canPop(context)) ...[
@@ -132,7 +125,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ],
                   ),
 
-                  // Tombol Lewati (Hanya muncul jika belum di halaman terakhir)
                   AnimatedOpacity(
                     opacity: _currentPage < 2 ? 1.0 : 0.0,
                     duration: const Duration(milliseconds: 200),
@@ -159,7 +151,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // PageView 3 Langkah
             Expanded(
               child: PageView(
                 controller: _pageController,
@@ -176,7 +167,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // Bottom Area: Page Indicator & Action Button
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
@@ -187,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Indikator 3 Titik
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(3, (index) {
@@ -207,7 +197,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
 
-                  // Tombol Utama (Lanjut -> / Mulai)
                   SizedBox(
                     width: double.infinity,
                     height: 52,
@@ -254,16 +243,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 1: KENALI BUAHMU (Stitch Screen 1)
-  // ==========================================
   Widget _buildStepOneKenaliBuahmu() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Illustration Card dengan Scanner Frame Reticles & Badge
+
           Container(
             width: double.infinity,
             constraints: const BoxConstraints(maxWidth: 300, maxHeight: 270),
@@ -284,7 +270,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                // 4 Corner Scanning Target Reticles
+
                 const Positioned(
                   top: 0,
                   left: 0,
@@ -306,14 +292,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: _ScannerBracket(corner: _BracketCorner.bottomRight),
                 ),
 
-                // Center Composition: Ilustrasi Buah & Scan Beam
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Stack(
                       alignment: Alignment.center,
                       children: [
-                        // Soft glow di belakang buah
+
                         Container(
                           width: 130,
                           height: 130,
@@ -329,12 +314,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         ),
 
-                        // Buah Utama (Mangga / Apel / Jeruk)
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            // Green Apple
+
                             Container(
                               width: 60,
                               height: 60,
@@ -354,7 +338,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             const SizedBox(width: 4),
 
-                            // Ripe Mango (Hero)
                             Container(
                               width: 84,
                               height: 96,
@@ -380,7 +363,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             const SizedBox(width: 4),
 
-                            // Orange Slice
                             Container(
                               width: 46,
                               height: 46,
@@ -403,7 +385,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ],
                         ),
 
-                        // Scanning Laser Beam
                         Positioned(
                           top: 48,
                           left: 0,
@@ -426,7 +407,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ],
                 ),
 
-                // Floating Detection Pill Badge: "• Matang 94%"
                 Positioned(
                   bottom: 8,
                   left: 12,
@@ -476,7 +456,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
 
-          // Typography
           const Text(
             'Kenali Buahmu',
             textAlign: TextAlign.center,
@@ -505,9 +484,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 2: CARA MEMINDAI (Stitch Screen 2)
-  // ==========================================
   Widget _buildStepTwoCaraMemindai() {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -516,7 +492,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           const SizedBox(height: AppSpacing.sm),
 
-          // Visual Preview Smartphone & AI Focus Tag
           Container(
             width: double.infinity,
             constraints: const BoxConstraints(maxWidth: 320, maxHeight: 155),
@@ -527,7 +502,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Phone Viewfinder Illustration
+
                 Container(
                   width: 90,
                   height: 110,
@@ -546,7 +521,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Buah di dalam bidik layar
+
                       Container(
                         width: 36,
                         height: 36,
@@ -560,7 +535,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           color: Color(0xFFFFA4A2),
                         ),
                       ),
-                      // Frame Reticle hijau
+
                       Container(
                         width: 48,
                         height: 48,
@@ -576,7 +551,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
 
-                // Floating AI badge
                 Positioned(
                   bottom: 8,
                   child: Container(
@@ -618,7 +592,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          // Typography
           const Text(
             'Cara Memindai',
             textAlign: TextAlign.center,
@@ -641,7 +614,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          // 3 Step Instruction Cards
           _buildInstructionCard(
             stepNumber: 1,
             icon: Icons.wb_sunny_outlined,
@@ -692,7 +664,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       child: Row(
         children: [
-          // Icon Container
+
           Container(
             width: 40,
             height: 40,
@@ -704,7 +676,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(width: AppSpacing.md),
 
-          // Content
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -762,9 +733,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 3: IZIN AKSES (Stitch Screen 4)
-  // ==========================================
   Widget _buildStepThreeIzinAkses() {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -773,7 +741,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           const SizedBox(height: AppSpacing.sm),
 
-          // Graphic: Phone dengan Floating Camera & Gallery Badges
           Container(
             width: double.infinity,
             constraints: const BoxConstraints(maxWidth: 300, maxHeight: 155),
@@ -784,7 +751,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Phone Outline
+
                 Container(
                   width: 90,
                   height: 120,
@@ -810,7 +777,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
 
-                // Floating Camera Badge (Left)
                 Positioned(
                   left: 36,
                   child: Container(
@@ -836,7 +802,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
 
-                // Floating Gallery Badge (Right)
                 Positioned(
                   right: 36,
                   child: Container(
@@ -866,7 +831,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          // Typography
           const Text(
             'Izin Akses',
             textAlign: TextAlign.center,
@@ -889,7 +853,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          // Permission Cards (Kamera & Galeri)
           _buildPermissionCard(
             icon: Icons.camera_alt_outlined,
             title: 'Kamera',
@@ -915,7 +878,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
 
-          // Tombol Text: Nanti Saja
           TextButton(
             onPressed: _completeOnboarding,
             style: TextButton.styleFrom(
@@ -963,7 +925,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       child: Row(
         children: [
-          // Circular Icon Holder
+
           Container(
             width: 42,
             height: 42,
@@ -979,7 +941,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(width: AppSpacing.md),
 
-          // Text Content
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1008,7 +969,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(width: AppSpacing.xs),
 
-          // Action Button
           Material(
             color: isGranted ? _stitchSoftGreen : _stitchSoftGreen,
             borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -1037,9 +997,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-// ==========================================
-// SCANNER CORNER BRACKET WIDGET
-// ==========================================
 enum _BracketCorner { topLeft, topRight, bottomLeft, bottomRight }
 
 class _ScannerBracket extends StatelessWidget {

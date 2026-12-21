@@ -6,13 +6,6 @@ import '../../core/widgets/custom_button.dart';
 import '../../data/database/app_database.dart';
 import '../../services/tflite_service.dart';
 
-/// D1. Splash Screen
-/// Mengimplementasikan desain Stitch Screen 1 (Splash Screen):
-/// - Brand logo box dengan scanner reticles, buah mango gradasi & green checkmark
-/// - Wordmark "RipeCheck" dua warna (Orange & Forest Green)
-/// - Feature pill badge: "Smart Fruit AI Scanner"
-/// - Tagline: "Cek kematangan buah dalam sekali foto"
-/// - Footer: Pulsing dot dengan status "Memuat kecerdasan botani..."
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -37,27 +30,23 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     try {
-      // 1. Membuka database SQLite secara aman
+
       try {
         await AppDatabase().init();
       } catch (dbErr) {
-        // Jangan blokir aplikasi jika hanya kendala non-kritis database
+        debugPrint('Inisialisasi database lokal dilewati: $dbErr');
       }
 
-      // 2. Memuat model dan label TFLite secara aman
       try {
         await TFLiteService().loadModel();
       } catch (modelErr) {
-        // Model akan di-load ulang saat pertama kali scan
-        // Jangan blokir navigasi ke onboarding/home
+        debugPrint('Pemuatan model dilewati: $modelErr');
       }
 
-      // 3. Jeda animasi splash screen yang nyaman dan profesional
       await Future.delayed(const Duration(milliseconds: 1800));
 
       if (!mounted) return;
 
-      // Selalu tampilkan Onboarding saat pertama kali aplikasi dibuka
       Navigator.pushReplacementNamed(context, '/onboarding');
     } catch (e) {
       if (!mounted) return;
@@ -92,7 +81,6 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               const Spacer(flex: 2),
 
-              // Brand App Icon Box (Rounded card with shadow & inner icon)
               Container(
                 width: 116,
                 height: 116,
@@ -125,7 +113,6 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
 
-              // Wordmark Title
               const Text.rich(
                 TextSpan(
                   children: [
@@ -152,7 +139,6 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
 
-              // Feature Pill Badge
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(
@@ -183,7 +169,6 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               const SizedBox(height: AppSpacing.sm + 2),
 
-              // Tagline
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: Text(
@@ -200,7 +185,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
               const Spacer(flex: 3),
 
-              // Loading Indicator atau Error Message
               if (_isLoading) ...[
                 const Padding(
                   padding: EdgeInsets.only(bottom: AppSpacing.xl),

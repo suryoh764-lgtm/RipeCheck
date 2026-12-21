@@ -12,13 +12,6 @@ import '../../data/models/fruit_prediction_model.dart';
 import '../../data/repositories/prediction_repository.dart';
 import '../../services/tflite_service.dart';
 
-/// D3. Beranda (Home Screen)
-/// Pusat navigasi aplikasi:
-/// - Tombol dominan: Pindai dengan Kamera (filled, Forest Green)
-/// - Tombol sekunder: Pilih dari Galeri (outlined, native photo picker)
-/// - Pemindaian terakhir (maks 3 baris atau empty state tanpa ilustrasi)
-/// - List tile Panduan Buah
-/// - Navigasi bawah: Beranda, Riwayat, Panduan
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -62,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  /// Membuka native photo picker dari galeri dan menjalankan analisis nyata
   Future<void> _pickFromGallery() async {
     try {
       final XFile? image = await _imagePicker.pickImage(
@@ -71,10 +63,8 @@ class _HomeScreenState extends State<HomeScreen> {
         maxHeight: 1080,
       );
 
-      // Jika picker dibatalkan oleh pengguna, tetap di Beranda tanpa error
       if (image == null || !mounted) return;
 
-      // Tampilkan indikator proses pemindaian
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Row(
@@ -115,7 +105,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
       if (!mounted) return;
 
-      // Navigasi ke hasil prediksi dengan foto dan data yang dianalisis
       await Navigator.pushNamed(
         context,
         '/prediction',
@@ -193,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: 'Pengaturan',
             onPressed: () async {
               await Navigator.pushNamed(context, '/settings');
-              // Muat ulang saat kembali dari pengaturan jika ada data yang dihapus
+
               if (mounted) _loadRecentScans();
             },
           ),
@@ -206,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: ListView(
             padding: AppSpacing.screenPadding,
             children: [
-              // CTA Utama: Pindai dengan Kamera (Dominan filled, Forest Green)
+
               AppButton(
                 text: 'Pindai dengan Kamera',
                 icon: Icons.camera_alt_outlined,
@@ -218,7 +207,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
               const SizedBox(height: AppSpacing.sm),
 
-              // CTA Sekunder: Pilih dari Galeri (Outlined, langsung ke native picker)
               AppButton.secondary(
                 text: 'Pilih dari Galeri',
                 icon: Icons.photo_library_outlined,
@@ -227,7 +215,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // Bagian: Pemindaian terakhir
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -255,12 +242,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
               const SizedBox(height: AppSpacing.xs),
 
-              // Tampilan Konten Pemindaian Terakhir (Loading, Error, Empty, atau Daftar)
               _buildRecentScansSection(theme),
 
               const SizedBox(height: AppSpacing.lg),
 
-              // List Tile: Panduan Buah
               Material(
                 color: AppColors.surface,
                 shape: const RoundedRectangleBorder(
@@ -329,7 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildRecentScansSection(ThemeData theme) {
     if (_isLoadingHistory) {
-      // Skeleton/Loading indicator singkat
+
       return Container(
         height: 120,
         decoration: BoxDecoration(
@@ -351,7 +336,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (_historyError != null) {
-      // Error state inline: pesan dan tombol Coba Lagi
+
       return Container(
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
@@ -376,7 +361,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (_recentScans.isEmpty) {
-      // Empty state sesuai spesifikasi: teks 'Belum ada pemindaian' dan ajakan tanpa ilustrasi
+
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.xl),
         decoration: BoxDecoration(
@@ -407,7 +392,6 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    // Maksimal 3 baris daftar dengan pembatas (dividers)
     return Material(
       color: AppColors.surface,
       shape: const RoundedRectangleBorder(
@@ -432,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> {
         horizontal: AppSpacing.md,
         vertical: AppSpacing.xs,
       ),
-      // 56px square thumbnail
+
       leading: Container(
         width: 56,
         height: 56,
@@ -476,7 +460,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.textMuted),
       onTap: () {
-        // Ketuk baris riwayat membuka Detail Riwayat (D8)
+
         Navigator.pushNamed(context, '/prediction', arguments: {
           'fruitName': item.fruitName,
           'ripenessStatus': item.ripenessStatus,

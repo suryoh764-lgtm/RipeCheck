@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Design Tokens: C2 & C3 - Corner Radii
-/// Reasonable, purposeful border radii. Avoids excessive decorative rounding.
 class AppRadius {
   static const double sm = 6.0;
   static const double md = 10.0;

@@ -6,6 +6,5 @@ class AppConstants {
   static const String modelPath = 'assets/models/ripecheck_model.tflite';
   static const String labelsPath = 'assets/models/labels.txt';
 
-  // SharedPreferences Keys
   static const String prefOnboardingSeen = 'has_seen_onboarding';
 }

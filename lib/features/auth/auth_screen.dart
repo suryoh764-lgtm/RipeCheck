@@ -79,7 +79,7 @@ class _AuthScreenState extends State<AuthScreen> {
           backgroundColor: AppColors.primary,
         ),
       );
-      Navigator.pop(context, true); // Return true untuk reload history
+      Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       final errorMsg = e.toString().replaceAll('Exception: ', '');
@@ -163,7 +163,6 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
 
-                  // Input Nama (hanya saat register)
                   if (_isRegister) ...[
                     TextFormField(
                       controller: _nameController,
@@ -182,7 +181,6 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: AppSpacing.md),
                   ],
 
-                  // Input Email
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -203,7 +201,6 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
 
-                  // Input Password
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
@@ -229,7 +226,6 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
 
-                  // Tombol Submit
                   AppButton(
                     text: _isRegister ? 'Daftar Sekarang' : 'Masuk',
                     isLoading: _isLoading,
@@ -238,7 +234,6 @@ class _AuthScreenState extends State<AuthScreen> {
 
                   const SizedBox(height: AppSpacing.md),
 
-                  // Toggle Login / Register
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
